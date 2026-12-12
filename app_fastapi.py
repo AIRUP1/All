@@ -38,7 +38,7 @@ app.add_middleware(
 
 # Initialize the search engine
 search_engine = NationwidePropertySearchEngine()
-spokeo_api = SpokeoAPI("bolison10@gmail.com", "Bbusta10")
+spokeo_api = SpokeoAPI(os.environ.get("SPOKEO_USERNAME", ""), os.environ.get("SPOKEO_PASSWORD", ""))
 results_roofing = RoofingIntegration()
 vendor_system = VendorRegistrationSystem()
 
