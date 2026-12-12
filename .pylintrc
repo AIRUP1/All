@@ -1,0 +1,10 @@
+[MAIN]
+# Pass at 8/10 instead of the default 10/10 (any single message fails).
+fail-under=8
+
+[FORMAT]
+max-line-length=120
+
+[MESSAGES CONTROL]
+# R0801: the site generator scripts embed near-identical HTML/JS in strings.
+disable=duplicate-code

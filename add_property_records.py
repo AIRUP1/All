@@ -6,9 +6,6 @@ LEGAL NOTICE: This uses PUBLIC RECORDS only. Property data is public in Texas.
 However, use of this data for unsolicited contact may be regulated by state/federal law.
 """
 import pandas as pd
-import requests
-from time import sleep
-import json
 
 print("=" * 70)
 print("TEXAS COUNTY PROPERTY RECORDS MATCHER")
@@ -36,7 +33,7 @@ COUNTY_APPRAISAL_DISTRICTS = {
         'name': 'Collin County Appraisal District',
         'website': 'https://www.collincad.org',
         'data_portal': 'https://www.collincad.org/propertysearch',
-        'cities': ['McKinney', 'Plano', 'Frisco', 'Allen', 'Wylie', 'Anna', 'Melissa', 
+        'cities': ['McKinney', 'Plano', 'Frisco', 'Allen', 'Wylie', 'Anna', 'Melissa',
                   'Prosper', 'Celina', 'Princeton', 'Murphy', 'Parker', 'Lucas']
     },
     'DALLAS': {
@@ -156,7 +153,7 @@ print("CREATING PROPERTY LOOKUP TEMPLATE")
 print("=" * 70)
 
 # Create a template file for manual or automated property lookups
-lookup_df = df[['EVENT_ID', 'BEGIN', 'COUNTY', 'city', 'neighborhood', 
+lookup_df = df[['EVENT_ID', 'BEGIN', 'COUNTY', 'city', 'neighborhood',
                 'postcode', 'LAT', 'LON', 'HAIL_SIZE_IN']].copy()
 
 # Add empty columns for property data
@@ -175,18 +172,18 @@ def create_lookup_url(row):
     county = row['COUNTY']
     lat = row['LAT']
     lon = row['LON']
-    
+
     # Create county-specific URLs
     if county == 'COLLIN':
-        return f"https://www.collincad.org/propertysearch"
+        return "https://www.collincad.org/propertysearch"
     elif county == 'DALLAS':
-        return f"https://www.dallascad.org/PropertySearch.aspx"
+        return "https://www.dallascad.org/PropertySearch.aspx"
     elif county == 'TARRANT':
-        return f"https://www.tad.org/property-search/"
+        return "https://www.tad.org/property-search/"
     elif county == 'DENTON':
-        return f"https://www.dentoncad.com/property-search/"
+        return "https://www.dentoncad.com/property-search/"
     elif county == 'ROCKWALL':
-        return f"https://www.rockwallcad.com/property-search/"
+        return "https://www.rockwallcad.com/property-search/"
     else:
         return ""
 
@@ -200,8 +197,8 @@ template_file = 'property_lookup_template.csv'
 lookup_df.to_csv(template_file, index=False)
 print(f"\n✓ Created: {template_file}")
 print(f"  - {len(lookup_df)} events ready for property matching")
-print(f"  - Includes direct links to county appraisal websites")
-print(f"  - Fill in owner information from county records")
+print("  - Includes direct links to county appraisal websites")
+print("  - Fill in owner information from county records")
 
 # ==================================================================
 # CREATE COUNTY-SPECIFIC LISTS
