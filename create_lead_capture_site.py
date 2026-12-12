@@ -2,13 +2,12 @@
 Professional Lead Capture Website
 Creates a high-converting landing page with survey forms
 """
-import os
 
 def create_lead_capture_website():
     """
     Create a professional lead capture website
     """
-    
+
     # Main landing page HTML
     landing_page = """<!DOCTYPE html>
 <html lang="en">
@@ -488,13 +487,13 @@ def create_lead_capture_website():
     </script>
 </body>
 </html>"""
-    
+
     # Create the file
     with open('lead_capture_website.html', 'w', encoding='utf-8') as f:
         f.write(landing_page)
-    
+
     print("✅ Created: lead_capture_website.html")
-    
+
     # Create lead management system
     create_lead_management_system()
 
@@ -502,7 +501,7 @@ def create_lead_management_system():
     """
     Create a lead management system to organize survey responses
     """
-    
+
     lead_manager = """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -856,10 +855,10 @@ def create_lead_management_system():
     </script>
 </body>
 </html>"""
-    
+
     with open('lead_management_dashboard.html', 'w', encoding='utf-8') as f:
         f.write(lead_manager)
-    
+
     print("✅ Created: lead_management_dashboard.html")
 
 if __name__ == "__main__":

@@ -4,22 +4,19 @@ StormBuster Web Application - FastAPI Version
 FastAPI backend for the StormBuster storm damage lead generation system
 """
 
-from fastapi import FastAPI, Request, HTTPException
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi import FastAPI
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 import pandas as pd
-import json
 import os
 from datetime import datetime, timedelta
-from typing import Optional, List, Dict
+from typing import List
 import uvicorn
 
 # Import your existing modules
 from nationwide_property_search_engine import NationwidePropertySearchEngine
 from spokeo_integration import SpokeoAPI
-from ai_chat_integration import ai_chat, AIProvider
 from results_roofing_integration import RoofingIntegration
 from vendor_registration_system import VendorRegistrationSystem
 
@@ -41,7 +38,7 @@ app.add_middleware(
 
 # Initialize the search engine
 search_engine = NationwidePropertySearchEngine()
-spokeo_api = SpokeoAPI("bolison10@gmail.com", "Bbusta10")
+spokeo_api = SpokeoAPI(os.environ.get("SPOKEO_USERNAME", ""), os.environ.get("SPOKEO_PASSWORD", ""))
 results_roofing = RoofingIntegration()
 vendor_system = VendorRegistrationSystem()
 
@@ -92,7 +89,7 @@ async def hello(name: str = "FastAPI"):
 async def get_stats():
     """Get current statistics"""
     global cached_stats, last_update
-    
+
     if cached_stats is None or (last_update is None or datetime.now() - last_update > timedelta(minutes=5)):
         try:
             leads_file = 'nationwide_leads_database.csv'
@@ -132,19 +129,19 @@ async def get_stats():
                 'avg_lead_score': 29.3,
                 'last_updated': datetime.now().isoformat()
             }
-    
+
     return cached_stats
 
 @app.get("/api/leads")
 async def get_leads():
     """Get leads data"""
     global cached_leads
-    
+
     try:
         leads_file = 'nationwide_leads_database.csv'
         if os.path.exists(leads_file):
             df = pd.read_csv(leads_file)
-            
+
             leads = []
             for idx, row in df.head(100).iterrows():
                 lead = {
@@ -160,7 +157,7 @@ async def get_leads():
                     'date': row.get('BEGIN_DATE_TIME', datetime.now().strftime('%Y-%m-%d'))[:10]
                 }
                 leads.append(lead)
-            
+
             cached_leads = leads
             return leads
         else:
@@ -174,12 +171,12 @@ async def search_property(request: SearchRequest):
     """Search for property using Spokeo API"""
     try:
         result = spokeo_api.search_property_by_address(
-            request.address, 
-            request.city, 
-            request.state, 
+            request.address,
+            request.city,
+            request.state,
             request.zipcode
         )
-        
+
         return {
             'success': True,
             'data': result
@@ -197,22 +194,22 @@ async def generate_leads(request: GenerateLeadsRequest):
     try:
         # This would ideally be run in background
         print("Starting lead generation...")
-        
+
         events_df = search_engine.search_all_states(
-            years=request.years, 
+            years=request.years,
             min_hail_size=request.min_hail_size
         )
-        
+
         if not events_df.empty:
             geo_df = search_engine.geocode_events(events_df)
             property_df = search_engine.search_property_data(
-                geo_df, 
-                "bolison10@gmail.com", 
+                geo_df,
+                "bolison10@gmail.com",
                 "Bbusta10"
             )
             leads_df = search_engine.create_lead_database(geo_df, property_df)
             summary = search_engine.generate_reports(leads_df)
-            
+
             return {
                 'success': True,
                 'message': 'Lead generation complete',
@@ -237,7 +234,7 @@ async def get_recent_events():
         events_file = 'nationwide_leads_database.csv'
         if os.path.exists(events_file):
             df = pd.read_csv(events_file)
-            
+
             recent_events = []
             for idx, row in df.head(10).iterrows():
                 event = {
@@ -246,7 +243,7 @@ async def get_recent_events():
                     'date': row.get('BEGIN_DATE_TIME', datetime.now().strftime('%Y-%m-%d'))[:10]
                 }
                 recent_events.append(event)
-            
+
             return recent_events
         else:
             return [
@@ -276,7 +273,7 @@ async def get_spokeo_status():
     """Get Spokeo API connection status"""
     try:
         status = spokeo_api.login()
-        
+
         return {
             'connected': status,
             'username': 'bolison10@gmail.com',
@@ -341,7 +338,7 @@ async def search_vendors(criteria: dict):
 
 if __name__ == '__main__':
     import os
-    
+
     print("🚀 Starting StormBuster FastAPI Application")
     print("=" * 50)
     print("🌩️  StormBuster - Strike While the Storm Rages")
@@ -349,13 +346,13 @@ if __name__ == '__main__':
     print("🔑 Spokeo API: bolison10@gmail.com")
     print("🌐 Domain: stormgods.us")
     print("=" * 50)
-    
+
     port = int(os.environ.get('PORT', 8000))
     debug_mode = os.environ.get('FASTAPI_ENV', 'development') == 'development'
-    
+
     print(f"🌐 Starting server on port {port}")
     print(f"🔧 Debug mode: {debug_mode}")
     print(f"📖 API Docs: http://localhost:{port}/docs")
-    
+
     uvicorn.run("app_fastapi:app", host="0.0.0.0", port=port, reload=debug_mode)
 

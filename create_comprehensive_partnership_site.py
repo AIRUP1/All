@@ -3,13 +3,12 @@ Comprehensive Partnership Website
 Incorporates Realtors, Property Managers, Builders, and Insurance
 Creates a complete ecosystem for property services
 """
-import os
 
 def create_comprehensive_partnership_website():
     """
     Create enhanced website with all partnership types
     """
-    
+
     # Comprehensive landing page HTML
     landing_page = """<!DOCTYPE html>
 <html lang="en">
@@ -871,13 +870,13 @@ def create_comprehensive_partnership_website():
     </script>
 </body>
 </html>"""
-    
+
     # Create the comprehensive file
     with open('comprehensive_partnership_website.html', 'w', encoding='utf-8') as f:
         f.write(landing_page)
-    
-    print("✅ Created: comprehensive_partnership_website.html")   
-    
+
+    print("✅ Created: comprehensive_partnership_website.html")
+
     # Create comprehensive lead management system
     create_comprehensive_lead_management()
 
@@ -885,7 +884,7 @@ def create_comprehensive_lead_management():
     """
     Create comprehensive lead management with all partnership types
     """
-    
+
     lead_manager = """<!DOCTYPE html>
 <htm   l lang="en">
 <head>
@@ -1444,10 +1443,10 @@ def create_comprehensive_lead_management():
     </script>
 </body>
 </html>"""
-    
+
     with open('comprehensive_lead_management_dashboard.html', 'w', encoding='utf-8') as f:
         f.write(lead_manager)
-    
+
     print("✅ Created: comprehensive_lead_management_dashboard.html")
 
 if __name__ == "__main__":
